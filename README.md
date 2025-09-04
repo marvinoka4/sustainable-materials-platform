@@ -47,7 +47,7 @@ A professional web application that helps organizations discover, compare, and a
 
 ### Option 1: One-Click Demo
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/marvinoka4/sustainable-materials-platform
 cd sustainable-materials-platform
 
 # Install UI dependencies
