@@ -1,0 +1,132 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700,800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  body {
+    @apply font-sans antialiased bg-gradient-to-br from-primary-50 via-white to-secondary-50 text-dark-900 min-h-screen;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-sm border border-white/20 shadow-xl;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-secondary-500 bg-clip-text text-transparent;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-400 to-primary-600 hover:from-primary-500 hover:to-primary-700 text-white font-medium px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-white hover:bg-primary-50 text-dark-700 font-medium px-6 py-3 rounded-xl border border-primary-200 shadow-sm hover:shadow-md transform hover:-translate-y-0.5 transition-all duration-200;
+  }
+  
+  .btn-ghost {
+    @apply bg-transparent hover:bg-primary-100 text-dark-600 hover:text-dark-900 font-medium px-4 py-2 rounded-lg transition-all duration-200;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-primary-200 focus:border-primary-400 focus:ring-2 focus:ring-primary-400/20 outline-none transition-all duration-200 bg-white/50 backdrop-blur-sm;
+  }
+  
+  .select-field {
+    @apply w-full px-4 py-3 rounded-xl border border-primary-200 focus:border-primary-400 focus:ring-2 focus:ring-primary-400/20 outline-none transition-all duration-200 bg-white/50 backdrop-blur-sm appearance-none cursor-pointer;
+  }
+  
+  .card {
+    @apply bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl border border-white/20 transition-all duration-300;
+  }
+  
+  .card-hover {
+    @apply hover:-translate-y-1 hover:shadow-2xl;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .badge-green {
+    @apply bg-accent-100 text-accent-800 border border-accent-200;
+  }
+  
+  .badge-blue {
+    @apply bg-primary-100 text-primary-800 border border-primary-200;
+  }
+  
+  .badge-purple {
+    @apply bg-secondary-100 text-secondary-800 border border-secondary-200;
+  }
+  
+  .badge-gray {
+    @apply bg-neutral-100 text-neutral-800 border border-neutral-200;
+  }
+  
+  .metric-card {
+    @apply bg-gradient-to-br from-white to-primary-50 rounded-xl p-4 border border-primary-100 shadow-sm;
+  }
+  
+  .sustainability-ring {
+    @apply relative inline-flex items-center justify-center w-16 h-16 rounded-full font-bold text-white shadow-lg;
+  }
+  
+  .nav-tab {
+    @apply relative px-6 py-3 font-medium text-dark-600 hover:text-dark-900 transition-all duration-200 rounded-xl;
+  }
+  
+  .nav-tab.active {
+    @apply text-primary-400 bg-primary-50;
+  }
+  
+  .nav-tab.active::after {
+    @apply content-[''] absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-0.5 bg-primary-400 rounded-full;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-primary-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary-400;
+}

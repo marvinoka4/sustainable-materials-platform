@@ -1,0 +1,3 @@
+# Minimal requirements for demo server
+Flask==2.3.3
+Flask-Cors==4.0.1
