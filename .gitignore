@@ -8,7 +8,6 @@ env/
 # Build outputs
 build/
 dist/
-competition/
 *.egg-info/
 
 # Environment variables
@@ -37,3 +36,11 @@ logs/
 # Temporary files
 tmp/
 temp/
+
+# Depreciated files (not for repository)
+depreciated/
+competition/
+
+# Cache
+.cache/
+*.cache

@@ -13,7 +13,7 @@ import random
 import math
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=["http://localhost:3000"])  # Enable CORS for frontend
 
 # In-memory database for quick setup
 materials_db = []
@@ -290,10 +290,84 @@ def generate_cost_forecast(base_price, years=10):
     
     return yearly_forecast
 
+# Sample users for authentication
+SAMPLE_USERS = [
+    {
+        "user_id": "brand_user_001",
+        "email": "brand@vaude.com",
+        "role": "brand",
+        "company": "Vaude"
+    },
+    {
+        "user_id": "innovator_user_001", 
+        "email": "innovator@fashionforgood.com",
+        "role": "innovator",
+        "company": "Fashion for Good"
+    },
+    {
+        "user_id": "supplier_user_001",
+        "email": "supplier@ecofiber.cl",
+        "role": "supplier", 
+        "company": "EcoFiber Chile"
+    }
+]
+
+# Authentication Routes
+@app.route('/api/auth/login', methods=['POST', 'OPTIONS'])
+def login():
+    """Simple login endpoint"""
+    if request.method == 'OPTIONS':
+        return '', 200
+    
+    try:
+        data = request.get_json()
+        email = data.get('email')
+        
+        # Find user
+        user = next((u for u in SAMPLE_USERS if u['email'] == email), None)
+        
+        if user:
+            return jsonify({
+                'access_token': 'demo_token_123',
+                'user': user
+            })
+        else:
+            return jsonify({'error': 'User not found'}), 401
+            
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/api/dashboard/<role>', methods=['GET', 'OPTIONS'])
+def get_dashboard_data(role):
+    """Get dashboard data"""
+    if request.method == 'OPTIONS':
+        return '', 200
+    
+    if role == 'brand':
+        return jsonify({
+            'role': 'brand',
+            'message': 'Brand dashboard data loaded successfully'
+        })
+    elif role == 'innovator':
+        return jsonify({
+            'role': 'innovator',
+            'message': 'Innovator dashboard data loaded successfully'
+        })
+    elif role == 'supplier':
+        return jsonify({
+            'role': 'supplier',
+            'message': 'Supplier dashboard data loaded successfully'
+        })
+    
+    return jsonify({'error': 'Invalid role'}), 400
+
 # API Routes
-@app.route('/api/materials', methods=['GET'])
+@app.route('/api/materials', methods=['GET', 'OPTIONS'])
 def get_materials():
     """Get all materials with optional filtering"""
+    if request.method == 'OPTIONS':
+        return '', 200
+        
     filtered_materials = materials_db.copy()
     
     # Filter by material type
@@ -469,9 +543,10 @@ if __name__ == '__main__':
     # Initialize database
     init_db()
     
-    print(f"✅ Server starting on http://localhost:5001")
-    print(f"✅ Health check: http://localhost:5001/health")
-    print(f"✅ Materials API: http://localhost:5001/api/materials")
+    print(f"✅ Server starting on http://localhost:5002")
+    print(f"✅ Health check: http://localhost:5002/health")
+    print(f"✅ Materials API: http://localhost:5002/api/materials")
+    print(f"✅ Login API: http://localhost:5002/api/auth/login")
     print(f"✅ Demo features: All core functionality working!")
     print("=" * 60)
     
