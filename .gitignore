@@ -9,6 +9,7 @@ env/
 build/
 dist/
 competition/
+depreciated/
 *.egg-info/
 
 # Environment variables
