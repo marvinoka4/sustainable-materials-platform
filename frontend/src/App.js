@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import MaterialDatabase from './components/MaterialDatabase';
 import CostForecasting from './components/CostForecasting';
 import SpecUpload from './components/SpecUpload';
+import HybridMixing from './components/HybridMixing';
+import ConsumerInsights from './components/ConsumerInsights';
+import DigitalPassport from './components/DigitalPassport';
 import LeafIcon from './components/LeafIcon';
 import { 
   BeakerIcon, 
@@ -10,7 +13,8 @@ import {
   CloudArrowUpIcon,
   SparklesIcon,
   GlobeAltIcon,
-  StarIcon
+  UserGroupIcon,
+  QrCodeIcon
 } from '@heroicons/react/24/outline';
 
 function App() {
@@ -43,10 +47,28 @@ function App() {
       description: 'Browse & compare sustainable materials'
     },
     {
+      id: 'mixing',
+      name: 'Hybrid Mixing',
+      icon: SparklesIcon,
+      description: 'Optimize material blends'
+    },
+    {
+      id: 'insights',
+      name: 'Consumer Insights',
+      icon: UserGroupIcon,
+      description: 'Market sentiment analysis'
+    },
+    {
       id: 'forecasting',
       name: 'Cost Forecasting',
       icon: ChartBarIcon,
       description: 'Predict future material costs'
+    },
+    {
+      id: 'passport',
+      name: 'Digital Passports',
+      icon: QrCodeIcon,
+      description: 'Blockchain traceability'
     },
     {
       id: 'upload',
@@ -169,8 +191,17 @@ function App() {
               {activeTab === 'database' && (
                 <MaterialDatabase materials={materials} onRefresh={fetchMaterials} />
               )}
+              {activeTab === 'mixing' && (
+                <HybridMixing materials={materials} userRole="brand" />
+              )}
+              {activeTab === 'insights' && (
+                <ConsumerInsights userRole="brand" />
+              )}
               {activeTab === 'forecasting' && (
-                <CostForecasting materials={materials} />
+                <CostForecasting materials={materials} enhanced={true} />
+              )}
+              {activeTab === 'passport' && (
+                <DigitalPassport materialId={materials[0]?.id || materials[0]?._id} userRole="brand" />
               )}
               {activeTab === 'upload' && (
                 <SpecUpload materials={materials} />
